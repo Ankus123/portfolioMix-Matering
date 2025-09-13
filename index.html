@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ANKVS - Mix & Mastering</title>
+  <meta name="description" content="Profesjonalne mixy i mastering — portfolio. Przykłady utworów, cennik, kontakt i linki do sociali.">
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --accent:#ff6b6b;
+      --muted:#9aa1a8;
+      --card:#0f1113;
+      --glass: rgba(255,255,255,0.06);
+      --radius:14px;
+      --gap:18px;
+      --maxw:1100px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #4400ff 0%, #b30000 100%);
+      color:#e8eef2;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:36px 18px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+      line-height:1.45;
+    }
+    .wrap{width:100%;max-width:var(--maxw)}
+
+    /* HERO */
+    .hero{
+      position:relative;
+      border-radius:18px;
+      overflow:hidden;
+      min-height:320px;
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:var(--gap);
+      padding:28px;
+      background-image: url('assets/images/hero.jpg');
+      background-size:cover;
+      background-position:center center;
+      box-shadow: 0 8px 30px rgba(2,6,12,0.7);
+      align-items:center;
+    }
+    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(3,6,10,0.55), rgba(3,6,10,0.7));}
+    .hero > *{position:relative;z-index:2}
+
+    .intro{padding:12px 18px;}
+    .tag{display:inline-block;background:var(--glass);padding:6px 10px;border-radius:999px;font-weight:600;color:var(--accent);font-size:13px}
+    h1{margin:12px 0 6px;font-size:28px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:linear-gradient(90deg,var(--accent),#ff8f8f);border:none;color:white;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit}
+
+    /* PROFILE CARD */
+    .profile{
+      display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;padding:18px;background:rgba(255,255,255,0.03);border-radius:12px;backdrop-filter:blur(4px);
+    }
+    .avatar{width:140px;height:140px;border-radius:50%;overflow:hidden;border:4px solid rgba(0,0,0,0.35)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .name{font-size:18px;font-weight:700}
+    .role{color:var(--muted);font-size:13px}
+    .socials{display:flex;gap:8px}
+    .socials a{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:40px;
+      height:40px;
+      border-radius:10px;
+      background:rgba(255,255,255,0.03);
+      text-decoration:none;
+      transition: all 0.3s ease;
+    }
+    .socials svg{width:22px;height:22px;fill:white;transition: all 0.3s ease}
+
+    /* Hover effects */
+    .socials a.youtube:hover svg { fill:#FF0000; }
+    .socials a.spotify:hover svg { fill:#1DB954; }
+    .socials a.instagram:hover svg { fill:url(#ig-gradient); }
+    .socials a.facebook:hover svg { fill:#1877F2; }
+
+    /* Gradient dla Instagrama */
+    svg defs linearGradient#ig-gradient stop:nth-child(1) { stop-color:#feda75; }
+    svg defs linearGradient#ig-gradient stop:nth-child(2) { stop-color:#d62976; }
+    svg defs linearGradient#ig-gradient stop:nth-child(3) { stop-color:#962fbf; }
+    svg defs linearGradient#ig-gradient stop:nth-child(4) { stop-color:#4f5bd5; }
+
+    /* MAIN SECTIONS */
+    main{margin-top:18px;display:grid;grid-template-columns:1fr 360px;gap:var(--gap)}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
+    /* PORTFOLIO ITEMS */
+    .track{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent)}
+    .track img{width:90px;height:90px;object-fit:cover;border-radius:8px}
+    .meta{flex:1}
+    .meta h4{margin:0 0 6px;font-size:15px}
+    .meta p{margin:0;color:var(--muted);font-size:13px}
+    .meta .tags{display:flex;gap:8px;margin-top:8px}
+    .tag-small{font-size:12px;padding:6px 8px;background:rgba(255,255,255,0.03);border-radius:8px}
+    
+    /* ODTWARZACZE AUDIO */
+    audio{
+      width:100%;
+      height:40px; 
+      margin-top:8px;
+    }
+    audio::-webkit-media-controls-panel {
+      background-color:#0f1113;
+    }
+    audio::-webkit-media-controls-timeline {
+      height:6px;
+    }
+
+    /* SIDEBAR */
+    aside .card{position:sticky;top:36px}
+
+    footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* RESPONSIVE */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;min-height:420px}
+      main{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .hero{padding:22px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="hero" role="banner">
+      <div class="intro">
+        <span class="tag">Mix & Mastering</span>
+        <h1>Kacper / ANKVS</h1>
+        <p class="lead"><b>Mix&Mastering według Twoich oczekiwań!</b></p>
+        <p class="lead">Siema! Jestem Kacper a mój pseudonim artystyczny to ANKVS. Zajmuję się muzyką od prawie 5 lat robiąc Mix & Mastering swoich tracków. Mixuje siebie zarówno jak i ziomków. Zachęcam do zapoznania się z moim portfolio!</p>
+        <div class="cta-row">
+          <a class="btn" href="#portfolio">Posłuchaj prób</a>
+          <a class="btn ghost" href="https://www.instagram.com/ankvs_">Napisz do mnie</a>
+        </div>
+      </div>
+
+      <aside class="profile" aria-label="Informacje o mnie">
+        <div class="avatar">
+          <img src="assets/images/ankvsfota.jpeg" alt="Zdjęcie profilowe">
+        </div>
+        <div class="name">Kacper Ankus</div>
+        <div class="role">Mix & Mastering</div>
+        <div class="socials">
+          <a class="youtube" href="https://www.youtube.com/@ANKVS/videos" title="YouTube" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M23.5 6.2s-.2-1.7-.9-2.4c-.9-.9-1.9-.9-2.4-1C16.6 2.5 12 2.5 12 2.5h0s-4.6 0-8.2.3c-.5.1-1.5.1-2.4 1C.7 4.5.5 6.2.5 6.2S0 8.2 0 10.1v1.8c0 1.9.5 3.9.5 3.9s.2 1.7.9 2.4c.9.9 2.1.9 2.6 1 1.9.2 8 .3 8 .3s4.6 0 8.2-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.4.9-2.4s.5-2 .5-3.9v-1.8c0-1.9-.5-3.9-.5-3.9zM9.6 14.7V7.8l6.4 3.4-6.4 3.5z"/></svg>
+          </a>
+          <a class="spotify" href="https://open.spotify.com/artist/3eYICzMpER45SDSF2iUbUj" title="Spotify" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 12 12A12 12 0 0 0 12 0Zm5.5 17.3a.8.8 0 0 1-1.1.2c-3-.9-6.5-1.1-10.7-.6a.8.8 0 0 1-.9-.7.8.8 0 0 1 .7-.9c4.5-.6 8.3-.4 11.7.7a.8.8 0 0 1 .3 1.3Zm1.5-3.5a1 1 0 0 1-1.3.3c-3.4-1-8.6-1.4-12.6-.7a1 1 0 0 1-.3-2c4.5-.8 10.2-.4 14.1.8a1 1 0 0 1 .1 1.6Zm.2-3.8c-4-1.2-10.6-1.3-14.4-.7a1.2 1.2 0 0 1-.4-2.4c4.2-.7 11.3-.6 15.8.8a1.2 1.2 0 0 1-.7 2.3Z"/></svg>
+          </a>
+          <a class="instagram" href="https://www.instagram.com/ankvs_" title="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24">
+              <defs>
+                <linearGradient id="ig-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#feda75"/>
+                  <stop offset="30%" stop-color="#d62976"/>
+                  <stop offset="60%" stop-color="#962fbf"/>
+                  <stop offset="100%" stop-color="#4f5bd5"/>
+                </linearGradient>
+              </defs>
+              <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 3.3A5.7 5.7 0 1 0 17.7 13 5.7 5.7 0 0 0 12 7.3zm0 2A3.7 3.7 0 1 1 8.3 13 3.7 3.7 0 0 1 12 9.3zm5.8-2.9a1.3 1.3 0 1 0 1.3 1.3 1.3 1.3 0 0 0-1.3-1.3z"/></svg>
+          </a>
+          <a class="facebook" href="https://www.facebook.com/kacper.ankus" title="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.3V12h2.3V9.8c0-2.3 1.4-3.6 3.5-3.6 1 0 2 .2 2 .2v2.2h-1.1c-1.1 0-1.4.7-1.4 1.3V12h2.4l-.4 2.9h-2v7A10 10 0 0 0 22 12z"/></svg>
+          </a>
+        </div>
+      </aside>
+    </header>
+ <main>
+      <section id="portfolio" class="card">
+        <div class="section-title">
+          <h3>Portfolio — przykładowe mixy</h3>
+        </div>
+        <div class="grid">
+          <article class="track">
+            <img src="assets/images/soon12.jpg" alt="Okładka utworu 1">
+            <div class="meta">
+              <h4>ANKVS - V</h4>
+              <p>Czyszczenie wokalu, efekty, jasny wokal. (Przedpremierowy)</p>
+              <audio controls preload="none">
+                <source src="assets/audio/horyzontprev2.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </article>
+
+          <article class="track">
+            <img src="assets/images/shawtyfoto.png" alt="Okładka utworu 2">
+            <div class="meta">
+              <h4>ANKVS - Shawty [prod.ANKVS]</h4>
+              <p>Eksperymentalny mix i master wokali.</p>
+              <audio controls preload="none">
+                <source src="assets/audio/ANKVS-Shawty.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </article>
+
+          <article class="track">
+            <img src="assets/images/didi.jpg" alt="Okładka utworu 3">
+            <div class="meta">
+              <h4>DIDI - BYŁEM SAM (prod. classik)</h4>
+              <p>Mix dla ziomka, dopracowany na maxa.</p>
+              <audio controls preload="none">
+                <source src="assets/audio/DIDI-BYLEMSAM.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </article>
+
+          <article class="track">
+            <img src="assets/images/grind.png" alt="Okładka utworu 4">
+            <div class="meta">
+              <h4>ANKVS & Pades - GRIND FREESTYLE</h4>
+              <p>Czyste, jaskrawe brzmienie.</p>
+              <audio controls preload="none">
+                <source src="assets/audio/ANKVSXPADES-GRINDFINAL.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <div class="section-title">
+            <h4>Usługi & cennik</h4>
+            <div style="color:var(--muted);font-size:13px">orientacyjnie</div>
+          </div>
+          <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px">
+            <li style="display:flex;justify-content:space-between"><span>Mix (1 utwór)</span><strong>50-100 zł</strong></li>
+            <li style="display:flex;justify-content:space-between"><span>Mastering (1 utwór)</span><strong>50 zł</strong></li>
+            <li style="display:flex;justify-content:space-between"><span>Pakiet: mix+master</span><strong>150-200 zł</strong></li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4>Kontakt & linki</h4>
+          <p>Email: <a href="mailto:ankvsyt47@gmail.com">ankvsyt47@gmail.com</a></p>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      © <span id="year"></span> ANKVS — Mix & Mastering • Przyjmuję zlecenia online i lokalnie
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.addEventListener('play', function(e){
+      const audios = document.querySelectorAll('audio');
+      audios.forEach(a=>{ if(a!==e.target) a.pause(); });
+    }, true);
+  </script>
+</body>
+</html>
